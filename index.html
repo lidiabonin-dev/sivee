@@ -1,0 +1,93 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIVEE, por Lídia Bonin</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#150f2e;--uv:#7dffd4;--green:#15803d;--amber:#f59e0b;--paper:#f4f7f6;--ink:#17201d}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:17px/1.65 Figtree,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05}
+h1{font-size:clamp(4rem,15vw,10rem);letter-spacing:-.04em}h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:20px}
+.w{max-width:1080px;margin:auto;padding:80px 20px}p{max-width:65ch}img{max-width:100%;display:block}
+header{background:var(--night);color:#fff;position:relative;overflow:hidden;--x:75%;--y:35%}
+header .w{position:relative;z-index:2}
+nav{display:flex;flex-wrap:wrap;gap:22px;margin-bottom:60px}nav a{color:#fff;text-decoration:none}nav a:hover{color:var(--uv)}
+.lamp{position:absolute;inset:0;background:radial-gradient(circle 260px at var(--x) var(--y),#6d4aff99,transparent)}
+.bug{position:absolute;right:3%;top:40px;width:min(420px,70%);stroke:var(--uv);fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 14px var(--uv));-webkit-mask:radial-gradient(circle 200px at var(--mx,55%) var(--my,45%),#000 30%,#0003)}
+.hint{color:var(--uv);font-size:.95rem;margin-top:12px}
+.shot{position:relative;margin-top:50px;padding-bottom:30px}
+.browser{width:86%;border-top:30px solid #2d2650;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px #0009}
+.phone{position:absolute;right:0;bottom:0;width:21%;border:6px solid #05030d;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px #000c}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px}
+.band{background:var(--green);color:#fff}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px}
+.flow div{border-top:4px solid var(--uv);padding-top:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+button{font:600 1rem Figtree,sans-serif;cursor:pointer;border:2px solid var(--green);background:none;color:var(--green);padding:8px 18px;border-radius:30px}
+button[aria-pressed=true]{background:var(--green);color:#fff}
+:focus-visible{outline:3px solid var(--amber)}
+.zoom{cursor:zoom-in;border-radius:12px;border:1px solid #cbd8d2;background:#fff}
+#legenda{color:#fff;background:var(--night);padding:16px 20px;max-width:none}.phones img{border:7px solid var(--night);border-radius:30px;cursor:zoom-in}
+figcaption{font-weight:600}
+.viewer{display:flex;flex-wrap:wrap;gap:32px;align-items:center}.viewer>img{width:min(360px,100%);border:8px solid var(--night);border-radius:36px}.viewer>div{flex:1 1 260px}.viewer h3{font-size:1.8rem;margin-bottom:10px}
+.db{background:var(--night);color:#fff}
+.time{list-style:none;padding:0;border-left:3px solid var(--amber)}.time li{padding:0 0 28px 24px;position:relative}
+.time li::before{content:"";position:absolute;left:-10px;top:5px;width:17px;height:17px;border-radius:50%;background:var(--amber)}
+dialog{margin:auto;border:0;padding:0;background:none;max-width:96vw}dialog img{max-height:72vh;margin:auto}dialog::backdrop{background:#000d}
+footer{background:var(--night);color:#fff;text-align:center;padding:40px 20px}footer a{color:var(--uv)}
+@media(max-width:600px){.bug{opacity:.35}.w{padding:56px 20px}}
+
+section{scroll-margin-top:70px}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px max(20px,calc(50% - 620px));background:#fff;border-bottom:3px solid var(--green)}
+.bar nav{margin:0;gap:20px}.bar nav a{color:var(--ink);font-weight:600}.bar nav a:hover{color:var(--green)}
+.logo{font:800 1.8rem 'Bricolage Grotesque',sans-serif;color:var(--green);text-decoration:none}
+.w{max-width:1280px}body{font-size:18px}
+@media(min-width:900px){#web{display:grid;grid-template-columns:240px 1fr;column-gap:36px;align-content:start}#web>h2,#web>p:not(#desc){grid-column:1/-1}#web .tabs{grid-column:1;grid-row:3/span 2;flex-direction:column;justify-content:start;margin:24px 0}#web #tela{grid-column:2;margin-top:24px}#web #desc{grid-column:2}
+#app{display:grid;grid-template-columns:240px 1fr;column-gap:36px;align-content:start}#app>h2,#app>p{grid-column:1/-1}#app .tabs{grid-column:1;flex-direction:column;justify-content:start}#app .viewer{grid-column:2;margin-top:24px;align-items:flex-start;gap:36px}}
+.viewer>img{width:min(280px,100%)}
+</style></head><body>
+<div class="bar"><a class="logo" href="#topo">SIVEE</a><nav><a href="#web">Web</a><a href="#app">Aplicativo</a><a href="#fluxos">Fluxos</a><a href="#banco">Banco de dados</a><a href="#processo">Processo</a></nav></div>
+<header id="topo"><div class="lamp"></div>
+<svg class="bug" viewBox="0 0 400 420" aria-hidden="true"><path d="M200 150c-38 0-45 40-40 75s20 55 40 55 35-20 40-55-2-75-40-75zM168 190h64M162 220h76M170 250h60M200 280c0 40 10 70 45 90s90 5 95-40-20-75-55-70M285 260l-28-12 8 30M175 165c-40-10-70-25-75-65M100 100c-40-5-55-45-30-80 0 30 15 40 30 40 0-20 15-35 30-40 15 35 5 75-30 80M225 165c40-10 70-25 75-65M300 100c40-5 55-45 30-80 0 30-15 40-30 40 0-20-15-35-30-40-15 35-5 75 30 80M163 205l-55-5-30 30M165 235l-55 20-20 40M175 260l-40 40v45M237 205l55-5 30 30M235 235l55 20 20 40"/></svg>
+<div class="w">
+<h1>SIVEE</h1>
+<p style="font-size:1.35rem">Sistema de Vigilância e Enfrentamento de Escorpiões: do registro em campo ao mapa que mostra onde agir.</p>
+<p class="hint">Escorpiões brilham sob luz ultravioleta. Passe o cursor ou o dedo para iluminar.</p>
+<div class="shot"><div class="browser"><img src="img/dash.jpg" alt="Painel web do SIVEE"></div><div class="phone"><img src="img/inicio.jpg" alt="Tela inicial do aplicativo"></div></div></div></header>
+
+<section class="w two"><div><h2>O problema</h2><p>As ocorrências eram registradas manualmente. Ficava difícil enxergar onde os focos se concentravam, consultar o histórico e agir com rapidez.</p></div>
+<div><h2>A solução</h2><p>Um aplicativo para os agentes registrarem visitas em campo e uma plataforma web para a Zoonoses acompanhar tudo em painéis, mapas e relatórios.</p></div></section>
+
+<section class="band"><div class="w"><h2>Como a informação anda</h2><div class="flow"><div><h3>No campo</h3><p>O agente registra endereço, situação da visita e tipo de ocorrência.</p></div><div><h3>No servidor</h3><p>A API em Node.js autentica com JWT e grava no MySQL.</p></div><div><h3>Na gestão</h3><p>A web mostra indicadores, mapas e relatórios para planejar as próximas visitas.</p></div></div></div></section>
+
+<section class="w" id="web"><h2>Plataforma web</h2><p>Escolha uma tela. Clique na imagem para ampliar.</p><div class="tabs" id="tabs"></div><img tabindex="0" class="zoom" id="tela" alt=""><p id="desc" aria-live="polite" style="margin-top:18px"></p></section>
+
+<section class="w" id="app"><h2>Aplicativo mobile</h2><p>Feito com React Native e Expo, para o agente usar em campo. Escolha uma tela. Clique na imagem para ampliar.</p><div class="tabs" id="apptabs"></div><div class="viewer"><img tabindex="0" id="appimg" class="zoom" alt=""><div aria-live="polite"><h3 id="appnome"></h3><p id="appdesc"></p></div></div></section>
+
+<section class="w" id="fluxos"><h2>Fluxos do sistema</h2><p>No login, o acesso só é liberado depois da validação. Os cadastros (usuários, funções, ruas, bairros, setores e outros) seguem o mesmo caminho: preencher, verificar erros e salvar no banco. Clique para ampliar.</p><div class="two" style="margin-top:28px"><figure><img tabindex="0" class="zoom" src="img/fluxo-login.png" alt="Fluxo de login" data-t="O sistema valida os dados antes de liberar o acesso."><figcaption>Login</figcaption></figure><figure><img tabindex="0" class="zoom" src="img/fluxo-cadastro.png" alt="Fluxo de cadastro de usuário" data-t="Se houver erro, o cadastro é refeito."><figcaption>Cadastro de usuário</figcaption></figure></div></section>
+
+<section class="db" id="banco"><div class="w"><h2>Banco de dados</h2><p>A tabela <b>visita</b> é o centro do modelo: liga o agente, o endereço, a pessoa e a unidade de saúde. Os achados de cada visita ficam em <b>visita_item</b>, o que permite várias ocorrências numa mesma ida.</p>
+<p style="margin:14px 0 24px">A localização segue a cadeia setor, bairro, rua e endereço, com latitude e longitude para o mapa. Toque no diagrama para ampliar.</p><img tabindex="0" class="zoom" src="img/mer.jpg" alt="Diagrama entidade-relacionamento com as tabelas do SIVEE"></div></section>
+
+<section class="w two" id="processo"><div><h2>Como foi feito</h2><ol class="time">
+<li><h3>Pesquisa</h3>Comparação com VigiMap, DengueMap e Farmbox.</li>
+<li><h3>Requisitos</h3>Entrevista com a vigilância em saúde e a Zoonoses.</li>
+<li><h3>Modelagem e protótipos</h3>Diagramas, banco de dados e desenho das telas.</li>
+<li><h3>Desenvolvimento</h3>Plataforma web, API e aplicativo.</li>
+<li><h3>Testes e documentação</h3>Validação, ajustes e escrita do TCC.</li></ol></div>
+<div><h2>Minha parte</h2><p>Trabalhei no front-end web em dupla, na criação e modelagem do banco de dados em dupla e no back-end junto com toda a equipe de três.</p>
+<h3 style="margin:36px 0 10px">Tecnologias</h3><p>Next.js, React, React Native, Expo, Node.js, JWT, MySQL e OpenStreetMap.</p></div></section>
+<footer><p style="margin:auto">Projeto de conclusão de curso, ETEC, 2025. Os dados exibidos nas telas são fictícios.</p></footer>
+<dialog id="d"><img alt="Imagem ampliada"><p id="legenda"></p></dialog>
+<script>
+const web=[['dash','Painel','É a tela central. Resume em números e em um gráfico por dia as ocorrências, separadas por tipo. Os filtros de período, agente, tipo e bairro permitem comparar regiões e acompanhar a evolução.'],['calor','Mapa de calor','Mostra em cores onde os registros se concentram. Ajuda a equipe a identificar áreas de atenção e decidir onde agir primeiro. Tem os mesmos filtros do painel.'],['pontos','Mapa de pontos','Marca no mapa cada ocorrência registrada pelos Agentes de Combate a Endemias. Serve para ver a localização exata e filtrar por data, agente, tipo e bairro.'],['agentes','Agentes','Controla quem acessa o sistema. Permite cadastrar, editar, ver detalhes, suspender ou excluir um agente e enviar uma nova senha.'],['relatorios','Relatórios','Reúne as visitas feitas pelos agentes, com data, situação e local. Permite filtrar, abrir os detalhes de cada visita e exportar em PDF.'],['plano','Planejamento','Organiza as visitas que aguardam agendamento. A gestão cria uma tarefa com rua, número e tipo de ocorrência, escolhe o agente e a data e acompanha no calendário.']];
+const $=id=>document.getElementById(id);
+function show(i){const[f,n,t]=web[i];$('tela').src=`img/${f}.jpg`;$('tela').alt=n;$('tela').dataset.t=t;$('desc').textContent=t;[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+web.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[1];b.onclick=()=>show(i);$('tabs').append(b)});show(0);
+const app=[['login','Login','O agente entra com usuário e senha. Há também a opção para quem esqueceu a senha.'],['senha','Redefinir senha','O usuário cria uma nova senha, com no mínimo 6 caracteres, e a confirma digitando outra vez.'],['menu','Menu','A aba lateral leva às áreas principais: Início, Visitas, Histórico e Perfil.'],['inicio','Início','Recebe o agente e resume o mês: visitas trabalhadas, fechadas, recusadas e o total.'],['visitas','Visitas do dia','Lista o que foi registrado no dia, com endereço, situação e tipo de ocorrência. Daqui se abre uma nova visita.'],['nova','Nova visita','Formulário de campo: município, bairro, endereço, número, data, agente, situação e tipo de ocorrência.'],['historico','Histórico','Guarda as visitas anteriores e permite filtrar por situação: trabalhado, fechado ou recusa.'],['perfil','Perfil','Mostra os dados do agente, como matrícula e função, traz informações sobre os dados e permite sair.']];
+function showApp(i){const[f,n,t]=app[i],m=$('appimg');m.src=`img/${f}.jpg`;m.alt=n;m.dataset.t=t;$('appnome').textContent=n;$('appdesc').textContent=t;[...$('apptabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+app.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[1];b.onclick=()=>showApp(i);$('apptabs').append(b)});showApp(0);
+const d=$('d');d.onclick=()=>d.close();
+document.addEventListener('click',e=>{if(e.target.matches('.zoom')){if(!e.target.dataset.t)e.target.dataset.t='Modelo do banco de dados.';d.firstElementChild.src=e.target.src;$('legenda').textContent=e.target.alt+'. '+e.target.dataset.t;d.showModal()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.zoom'))e.target.click()});
+const h=document.querySelector('header'),bug=h.querySelector('.bug');
+h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect(),s=bug.getBoundingClientRect();h.style.setProperty('--x',e.clientX-r.left+'px');h.style.setProperty('--y',e.clientY-r.top+'px');bug.style.setProperty('--mx',e.clientX-s.left+'px');bug.style.setProperty('--my',e.clientY-s.top+'px')});
+</script></body></html>
